@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: incode
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/verification_db
+    username: verification_user
+    password: verification_pass
+    jpa:
+      hibernate:
+        ddl-auto: validate
+      properties:
+        hibernate:
+          dialect: org.hibernate.dialect.PostgreSQLDialect
+      show-sql: true
+    flyway:
+      enabled: true
+      locations: classpath:db/migration
