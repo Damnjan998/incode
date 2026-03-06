@@ -13,7 +13,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
-import java.util.concurrent.ThreadLocalRandom;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
@@ -23,6 +22,7 @@ import org.springframework.stereotype.Service;
 public class CompanyService {
 
   private final ObjectMapper objectMapper;
+  private final RandomProvider randomProvider;
 
   public List<FreeCompanyResponseDto> searchFreeCompanies(String query) {
     return searchCompanies(
@@ -45,7 +45,7 @@ public class CompanyService {
     );
   }
 
-  private <T> List<T> searchCompanies(
+  protected <T> List<T> searchCompanies(
       double errorProbability,
       String filePath,
       TypeReference<List<T>> typeReference,
@@ -60,8 +60,8 @@ public class CompanyService {
         .toList();
   }
 
-  private void simulateServiceUnavailable(double probability) {
-    if (ThreadLocalRandom.current().nextDouble() < probability) {
+  protected void simulateServiceUnavailable(double probability) {
+    if (randomProvider.nextDouble() < probability) {
       throw VerificationApiExceptionSupplier.serviceUnavailable();
     }
   }
