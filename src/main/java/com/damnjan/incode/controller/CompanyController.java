@@ -10,7 +10,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -43,7 +43,8 @@ public class CompanyController {
   @GetMapping("/free-third-party")
   public ResponseEntity<List<FreeCompanyResponseDto>> searchFreeCompanies(
       @Parameter(description = "Query string to search for companies", required = true)
-      @RequestParam(name = "query") @NotBlank String query) {
+      @RequestParam(name = "query")
+      @Size(min = 2, max = 100, message = "Query must be between {min} and {max} characters") String query) {
     return ResponseEntity.ok(companyService.searchFreeCompanies(query));
   }
 
@@ -60,7 +61,8 @@ public class CompanyController {
   @GetMapping("/premium-third-party")
   public ResponseEntity<List<PremiumCompanyResponseDto>> searchPremiumCompanies(
       @Parameter(description = "Query string to search for companies", required = true)
-      @RequestParam(name = "query") @NotBlank String query) {
+      @RequestParam(name = "query")
+      @Size(min = 2, max = 100, message = "Query must be between {min} and {max} characters") String query) {
     return ResponseEntity.ok(companyService.searchPremiumCompanies(query));
   }
 }

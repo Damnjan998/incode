@@ -25,23 +25,26 @@ public class CompanyService {
   private final RandomProvider randomProvider;
 
   public List<FreeCompanyResponseDto> searchFreeCompanies(String query) {
+    String normalizedQuery = query.trim().toLowerCase();
     return searchCompanies(
         FREE_COMPANY_ERROR_PROBABILITY,
         FREE_SERVICE_COMPANIES_JSON,
         new TypeReference<>() {
         },
-        c -> c.getCin() != null && c.getCin().contains(query)
+        c -> c.getCin() != null && c.getCin().toLowerCase().contains(normalizedQuery)
     );
   }
 
   public List<PremiumCompanyResponseDto> searchPremiumCompanies(String query) {
+    String normalizedQuery = query.trim().toLowerCase();
+
     return searchCompanies(
         PREMIUM_COMPANY_ERROR_PROBABILITY,
         PREMIUM_SERVICE_COMPANIES_JSON,
         new TypeReference<>() {
         },
         c -> c.getCompanyIdentificationNumber() != null &&
-            c.getCompanyIdentificationNumber().contains(query)
+            c.getCompanyIdentificationNumber().toLowerCase().contains(normalizedQuery)
     );
   }
 

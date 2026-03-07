@@ -2,6 +2,7 @@ package com.damnjan.incode.exception;
 
 import com.damnjan.incode.model.response.VerificationApiExceptionDto;
 import com.damnjan.incode.utility.TimeStampFormatterUtils;
+import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import java.util.Objects;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -52,9 +53,15 @@ public class VerificationGlobalExceptionHandler {
   @ExceptionHandler(ConstraintViolationException.class)
   public ResponseEntity<VerificationApiExceptionDto> handleConstraintViolation(
       ConstraintViolationException ex) {
+    String message = ex.getConstraintViolations()
+        .stream()
+        .map(ConstraintViolation::getMessage)
+        .findFirst()
+        .orElse("Validation error");
+
     VerificationApiExceptionDto dto = VerificationApiExceptionDto.builder()
         .type(VerificationExceptionType.BAD_REQUEST.name())
-        .message("Query must not be blank")
+        .message(message)
         .timestamp(TimeStampFormatterUtils.getFormattedTimestamp())
         .severity(VerificationExceptionSeverityType.ERROR.name())
         .build();
